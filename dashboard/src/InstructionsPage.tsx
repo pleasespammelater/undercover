@@ -5,7 +5,7 @@ export function InstructionsPage() {
   const { data, error } = useApi<{ text: string }>("/api/instructions");
   return (
     <main>
-      <title>Agent instructions | UnderCover</title>
+      <title>UnderCover - Agent Instructions</title>
       <h1>Agent instructions</h1>
       <p className="muted">What the UnderCover Agent follows on every claim.</p>
       <Notice error={error} />

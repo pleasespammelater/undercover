@@ -70,7 +70,7 @@ export function QueuePage() {
   const { data: claims, error } = useApi<ClaimSummary[]>("/api/claims");
   return (
     <main>
-      <title>Claims queue | UnderCover</title>
+      <title>UnderCover - Claims Queue</title>
       <h1>Claims queue</h1>
       <Notice error={error} />
       {claims ? (

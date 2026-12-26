@@ -37,7 +37,7 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
 
   return (
     <main>
-      <title>{`${claimId} | UnderCover`}</title>
+      <title>{`UnderCover - ${claimId}`}</title>
       <a href="#/">Back to the queue</a>
       <Notice error={error} />
       {!claim && !error && <p className="muted">Loading {claimId}</p>}
