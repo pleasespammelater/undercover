@@ -9,6 +9,8 @@ import {
   PolicyPanel,
   StoryPanel,
 } from "./Records";
+import { SignOffPanel } from "./SignOffPanel";
+import { StepsPanel } from "./StepsPanel";
 
 function ClaimHeading({ claim }: Readonly<{ claim: Claim }>) {
   return (
@@ -29,7 +31,7 @@ function ClaimHeading({ claim }: Readonly<{ claim: Claim }>) {
 
 export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
   const path = `/api/claims/${claimId}`;
-  const { data: claim, error } = useApi<Claim>(path);
+  const { data: claim, error, refresh } = useApi<Claim>(path);
   const { data: policy } = useApi<Policy>(`${path}/policy`);
   const { data: history } = useApi<ClaimHistory>(`${path}/history`);
 
@@ -52,6 +54,10 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
             </div>
             <div>
               <DecisionPanel claim={claim} />
+              {claim.status === "waiting_for_sign_off" && (
+                <SignOffPanel claim={claim} onSignOff={refresh} />
+              )}
+              <StepsPanel claimId={claimId} status={claim.status} />
             </div>
           </div>
         </>

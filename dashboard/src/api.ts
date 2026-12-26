@@ -68,6 +68,17 @@ export interface ClaimHistory {
   }[];
 }
 
+export interface Step {
+  step_id: number;
+  text: string;
+  created_at: string;
+}
+
+export interface Handler {
+  handler_id: string;
+  name: string;
+}
+
 interface Live<T> {
   data: T | undefined;
   error: string | undefined;
@@ -82,7 +93,7 @@ export async function request(
 ): Promise<unknown> {
   const response = await fetch(path, init).catch(() => undefined);
   if (!response || response.status >= 500) {
-    throw new Error("The backend isn't responding. Trying again.");
+    throw new Error("The backend isn't responding.");
   }
   const body: unknown = await response.json();
   if (!response.ok) throw new Error((body as { detail: string }).detail);

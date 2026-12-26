@@ -70,6 +70,21 @@ main {
   font-style: italic;
 }
 
+nav {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 h1 {
   margin: 0.5rem 0 1rem;
   font-size: 1.75rem;
@@ -289,6 +304,59 @@ h3 {
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.steps time {
+  white-space: nowrap;
+}
+
+.sign-off {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sign-off select,
+.sign-off button {
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 0.75rem;
+  font: inherit;
+}
+
+.sign-off select {
+  background: var(--quiet);
+  color: var(--ink);
+}
+
+.sign-off button {
+  margin-top: 0.5rem;
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sign-off button:disabled {
+  opacity: 0.6;
+}
+
+.instructions {
+  margin: 0;
+  font-family: var(--sans);
+  white-space: pre-wrap;
 }
 
 @media (width < 48rem) {

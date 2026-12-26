@@ -1,6 +1,7 @@
 import {
   act,
   cleanup,
+  fireEvent,
   render,
   screen,
   waitFor,
@@ -22,6 +23,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -139,4 +141,103 @@ describe("a claim", () => {
       await screen.findByRole("heading", { name: "Claims queue" }),
     ).toBeDefined();
   });
+});
+
+describe("the agent's steps", () => {
+  const step = (step_id: number, text: string) => ({
+    step_id,
+    text,
+    created_at: "2026-07-01T12:00:00+00:00",
+  });
+
+  it("appear while the agent works, without reloading", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const working = { ...claim, status: "in_progress" as const };
+    const replies = claimReplies(claim);
+    stubBackend(replies);
+    open("#/claims/CLM-1001");
+    expect(await screen.findByText(/hasn't worked this claim/)).toBeDefined();
+
+    replies["/api/claims/CLM-1001"] = working;
+    replies["/api/claims/CLM-1001/steps"] = [step(1, "Reading the claim")];
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    const steps = panel("The agent's steps");
+    expect(steps.getByText("Reading the claim")).toBeDefined();
+    expect(steps.getByText(/is working on this claim/)).toBeDefined();
+    expect(screen.getByText("In progress")).toBeDefined();
+
+    replies["/api/claims/CLM-1001"] = signedOff;
+    replies["/api/claims/CLM-1001/steps"] = [
+      step(1, "Reading the claim"),
+      step(2, "Deciding to approve"),
+    ];
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(
+      steps.getAllByRole("listitem").map((item) => item.lastChild?.textContent),
+    ).toEqual(["Reading the claim", "Deciding to approve"]);
+    expect(steps.queryByText(/is working on this claim/)).toBeNull();
+    expect(screen.getByText("Decided")).toBeDefined();
+  });
+});
+
+describe("sign-off", () => {
+  async function signOff() {
+    fireEvent.change(await screen.findByLabelText("Your name"), {
+      target: { value: "HND-01" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Sign off and pay $1,250.00" }),
+    );
+  }
+
+  it("records the handler and the payment", async () => {
+    const replies = claimReplies(approved);
+    replies["POST /api/claims/CLM-1001/sign-off"] = signedOff;
+    const backend = stubBackend(replies);
+    open("#/claims/CLM-1001");
+    await screen.findByRole("option", { name: "Dana Whitfield" });
+    replies["/api/claims/CLM-1001"] = signedOff;
+    await signOff();
+    expect(await screen.findByText(/^Dana Whitfield on/)).toBeDefined();
+    expect(screen.queryByRole("region", { name: "Sign-off" })).toBeNull();
+    const sent = backend.mock.calls.find(([, init]) => init?.method === "POST");
+    expect(sent?.[1]?.body).toBe('{"handler_id":"HND-01"}');
+  });
+
+  it("says why it was refused", async () => {
+    const reason = "HND-01 is not a handler who can sign off a payout.";
+    stubBackend({
+      ...claimReplies(approved),
+      "POST /api/claims/CLM-1001/sign-off": Response.json(
+        { detail: reason },
+        { status: 409 },
+      ),
+    });
+    open("#/claims/CLM-1001");
+    await screen.findByRole("option", { name: "Dana Whitfield" });
+    await signOff();
+    expect((await screen.findByRole("alert")).textContent).toBe(reason);
+    expect(screen.getByRole("region", { name: "Sign-off" })).toBeDefined();
+  });
+
+  it.each([claim, { ...claim, status: "in_progress" as const }, signedOff])(
+    "is offered only on a claim waiting for it",
+    async (current) => {
+      stubBackend(claimReplies(current));
+      open("#/claims/CLM-1001");
+      expect(await screen.findByText(claim.story)).toBeDefined();
+      expect(screen.queryByRole("region", { name: "Sign-off" })).toBeNull();
+    },
+  );
+});
+
+it("shows the agent's instructions, read only", async () => {
+  const text = "You are the UnderCover Agent.\n\n## Order of work";
+  stubBackend({ "/api/instructions": { text } });
+  open("#/instructions");
+  const shown = await screen.findByText(/You are the UnderCover Agent/);
+  expect(shown.textContent).toBe(text);
+  for (const role of ["textbox", "button"]) {
+    expect(screen.queryByRole(role)).toBeNull();
+  }
 });

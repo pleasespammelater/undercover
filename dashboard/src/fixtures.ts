@@ -95,6 +95,8 @@ export const claimReplies = (current: Claim): Replies => ({
   "/api/claims/CLM-1001": current,
   "/api/claims/CLM-1001/policy": policy,
   "/api/claims/CLM-1001/history": history,
+  "/api/claims/CLM-1001/steps": [],
+  "/api/handlers": [{ handler_id: "HND-01", name: "Dana Whitfield" }],
 });
 
 /** Stand in for the backend. A path with no reply is a claim it doesn't know. */

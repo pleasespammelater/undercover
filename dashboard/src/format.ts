@@ -25,6 +25,7 @@ const moment = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeStyle: "short",
 });
+const timeOfDay = new Intl.DateTimeFormat("en-US", { timeStyle: "medium" });
 
 export const money = (amount: number) => dollars.format(amount);
 
@@ -33,6 +34,8 @@ export const date = (value: string) => day.format(new Date(value));
 
 /** Format a date and time in the reader's time zone. */
 export const time = (value: string) => moment.format(new Date(value));
+
+export const clock = (value: string) => timeOfDay.format(new Date(value));
 
 /** Turn a name in the data, such as trip_delay, into a label. */
 export function label(name: string): string {

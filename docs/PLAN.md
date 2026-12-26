@@ -141,11 +141,11 @@ Success criteria:
 
 Success criteria:
 
-- [ ] Component tests cover new steps appearing, a sign-off, a refused sign-off and the instructions page
-- [ ] In the browser, steps appear during a live agent run without reloading, and the status moves from waiting to in progress to its result
-- [ ] In the browser, signing off a claim over $1,000 shows the handler's name and the payment, and the queue shows it as decided
-- [ ] The sign-off panel appears only on claims waiting for sign-off
-- [ ] The instructions page matches `GET /api/instructions` and has nothing to edit
+- [x] Component tests cover new steps appearing, a sign-off, a refused sign-off and the instructions page
+- [x] In the browser, steps appear during a live agent run without reloading, and the status moves from waiting to in progress to its result
+- [x] In the browser, signing off a claim over $1,000 shows the handler's name and the payment, and the queue shows it as decided
+- [x] The sign-off panel appears only on claims waiting for sign-off
+- [x] The instructions page matches `GET /api/instructions` and has nothing to edit
 
 ## Phase 6: End-to-end tests and the full queue
 
