@@ -5,6 +5,7 @@ uv run -m agent CLM-1001
 """
 
 import sys
+from textwrap import shorten
 from typing import Any
 from uuid import uuid4
 
@@ -31,7 +32,7 @@ def work(claim_id: str) -> bool:
         print(error, flush=True)
         return False
     except Exception as error:  # One failed claim must not stop the queue.
-        print(f"{claim_id}: failed. {error}", flush=True)
+        print(f"{claim_id}: failed. {shorten(str(error), 250)}", flush=True)
         return False
     print(f"{claim_id}: {outcome(claim)}", flush=True)
     return True

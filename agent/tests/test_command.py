@@ -65,6 +65,15 @@ def test_says_when_a_claim_cannot_be_started(client, run_command):
     )
 
 
+def test_keeps_a_long_error_short(run_command):
+    def run(claim_id, thread_id):
+        raise RuntimeError("Rate limit exceeded. " * 100)
+
+    _, lines = run_command(run, "CLM-1001")
+    assert len(lines) == 1
+    assert len(lines[0]) < 300
+
+
 def test_works_one_claim(run_command):
     code, lines = run_command(lambda *ids: decided("decline", 0), "CLM-1013")
     assert (code, lines) == (0, ["CLM-1013: decline, payout $0.00, not paid"])

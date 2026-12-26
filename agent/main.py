@@ -20,6 +20,8 @@ DEFAULT_MODEL = "openai/gpt-6-luna"
 MAX_GRAPH_STEPS = 40
 # OpenRouter reserves credit for the most a reply could cost, so keep this modest.
 MAX_REPLY_TOKENS = 8_000
+# Enough to wait out a limit on requests per minute, which new accounts have.
+MAX_RETRIES = 12
 
 
 class ClaimUnavailableError(Exception):
@@ -40,6 +42,7 @@ def model() -> ChatOpenAI:
         api_key=SecretStr(os.environ["OPENROUTER_API_KEY"]),
         reasoning_effort=None if name else "low",
         max_completion_tokens=MAX_REPLY_TOKENS,
+        max_retries=MAX_RETRIES,
     )
 
 

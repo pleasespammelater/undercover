@@ -30,6 +30,16 @@ Just ask your coding agent (Cursor, Claude Code, etc.). I've equipped it with fu
 
 I'd love to see what you build! Please share it with a pull request to `community_contributions`. The steps for that, and for pulling the latest code, are in [guides/for_agents/AGENT_GIT_GUIDE.md](guides/for_agents/AGENT_GIT_GUIDE.md), and your coding agent can take you through them.
 
+## The product
+
+UnderCover's claims platform is a FastAPI backend, a React dashboard for the claims handlers, and the UnderCover Agent, which decides claims.
+
+1. Install everything with `uv sync` and `npm install`, and put your `OPENROUTER_API_KEY` in `.env`.
+2. Run `npm run dev` and open http://localhost:5173.
+3. In a second terminal, run `uv run -m agent CLM-1001` and watch the claim in the dashboard.
+
+[docs/STATUS.md](docs/STATUS.md) says what's built and lists the other commands.
+
 ## The journey
 
 Week 1 Day 1 is in the `setup/` folder and Week 1 Day 2 is in `labs/`. From Week 1 Day 3 onwards we work in the entire repo. The installation steps for each day are in [setup/INSTRUCTIONS.md](setup/INSTRUCTIONS.md), and the [guides](guides/) folder has guides to the command line, git, Python and other foundations if you'd like a refresher.

@@ -156,13 +156,13 @@ Success criteria:
 
 Success criteria:
 
-- [ ] End-to-end tests cover reading a claim, following steps to a decision, a blocked payment followed by sign-off, and the instructions page
-- [ ] The end-to-end tests pass while `npm run dev` is running and leave its claims unchanged
-- [ ] After a live `uv run -m agent`, no claim is waiting or in progress, or each one that is has its reason reported
-- [ ] After that run, no payout over $1,000 is paid without a sign-off, and every payment matches its approved payout
-- [ ] I check every decision against the policy wording and report any that look wrong, along with the run's time and cost
-- [ ] The commands in `docs/STATUS.md` work as written
-- [ ] `npm run check` passes
+- [x] End-to-end tests cover reading a claim, following steps to a decision, a blocked payment followed by sign-off, and the instructions page
+- [x] The end-to-end tests pass while `npm run dev` is running and leave its claims unchanged
+- [x] After a live `uv run -m agent`, no claim is waiting or in progress, or each one that is has its reason reported
+- [x] After that run, no payout over $1,000 is paid without a sign-off, and every payment matches its approved payout
+- [x] I check every decision against the policy wording and report any that look wrong, along with the run's time and cost
+- [x] The commands in `docs/STATUS.md` work as written
+- [x] `npm run check` passes
 
 ## Not in the pilot
 
