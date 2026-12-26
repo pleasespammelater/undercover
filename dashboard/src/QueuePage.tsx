@@ -71,7 +71,7 @@ export function QueuePage() {
   return (
     <main>
       <title>UnderCover - Claims Queue</title>
-      <h1>Claims queue</h1>
+      <h1>Claims Queue!</h1>
       <Notice error={error} />
       {claims ? (
         <Queue claims={claims} />
