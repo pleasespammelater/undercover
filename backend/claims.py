@@ -28,7 +28,18 @@ def list_claims(connection: sqlite3.Connection) -> list[ClaimSummary]:
     return [ClaimSummary(**row) for row in rows]
 
 
+def find_claim(connection: sqlite3.Connection, claim_id: str) -> sqlite3.Row:
+    """Return a claim as it is stored, with its money in cents."""
+    row = connection.execute(
+        "SELECT * FROM claims WHERE claim_id = ?", [claim_id]
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, f"There is no claim {claim_id}.")
+    return row
+
+
 def get_claim(connection: sqlite3.Connection, claim_id: str) -> Claim:
+    find_claim(connection, claim_id)
     row = connection.execute(
         """SELECT claims.*, customers.name AS customer_name,
         handlers.name AS handler_name,
@@ -39,8 +50,6 @@ def get_claim(connection: sqlite3.Connection, claim_id: str) -> Claim:
         WHERE claim_id = ?""",
         [claim_id],
     ).fetchone()
-    if row is None:
-        raise HTTPException(404, f"There is no claim {claim_id}.")
     items = connection.execute(
         """SELECT description, category, amount_cents / 100.0 AS amount
         FROM items WHERE claim_id = ? ORDER BY rowid""",
@@ -61,11 +70,11 @@ def get_claim(connection: sqlite3.Connection, claim_id: str) -> Claim:
 
 
 def get_policy(connection: sqlite3.Connection, claim_id: str) -> Policy:
-    get_claim(connection, claim_id)
+    claim = find_claim(connection, claim_id)
     row = connection.execute(
-        """SELECT policies.*, trip_cost_cents / 100.0 AS trip_cost
-        FROM policies JOIN claims USING (policy_id) WHERE claim_id = ?""",
-        [claim_id],
+        """SELECT *, trip_cost_cents / 100.0 AS trip_cost
+        FROM policies WHERE policy_id = ?""",
+        [claim["policy_id"]],
     ).fetchone()
     plan = connection.execute(
         """SELECT name, trip_delay_waiting_hours, baggage_delay_waiting_hours,
@@ -91,11 +100,9 @@ def get_policy(connection: sqlite3.Connection, claim_id: str) -> Policy:
 
 
 def get_claim_history(connection: sqlite3.Connection, claim_id: str) -> ClaimHistory:
-    get_claim(connection, claim_id)
+    claim = find_claim(connection, claim_id)
     customer = connection.execute(
-        """SELECT customer_id, name, customer_since
-        FROM customers JOIN claims USING (customer_id) WHERE claim_id = ?""",
-        [claim_id],
+        "SELECT * FROM customers WHERE customer_id = ?", [claim["customer_id"]]
     ).fetchone()
     previous_claims = connection.execute(
         """SELECT *, amount_paid_cents / 100.0 AS amount_paid

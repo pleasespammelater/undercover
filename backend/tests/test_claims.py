@@ -51,7 +51,7 @@ def test_claim_history_leaves_out_personal_details(client):
         assert private not in text
 
 
-@pytest.mark.parametrize("part", ["", "/policy", "/history"])
+@pytest.mark.parametrize("part", ["", "/policy", "/history", "/steps"])
 def test_unknown_claim(client, part):
     response = client.get(f"/api/claims/CLM-9999{part}")
     assert response.status_code == 404

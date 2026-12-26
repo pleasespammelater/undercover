@@ -1,11 +1,14 @@
 """What the API returns and accepts. Amounts are in US dollars."""
 
-from typing import Literal
+from decimal import Decimal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 Status = Literal["waiting", "in_progress", "waiting_for_sign_off", "decided"]
 DecisionType = Literal["approve", "decline", "refer"]
+Dollars = Annotated[Decimal, Field(ge=0, decimal_places=2)]
+Text = Annotated[str, Field(min_length=1)]
 
 
 class ClaimSummary(BaseModel):
@@ -92,3 +95,34 @@ class ClaimHistory(BaseModel):
 
 class TextDocument(BaseModel):
     text: str
+
+
+class Handler(BaseModel):
+    handler_id: str
+    name: str
+    role: str
+
+
+class NewStep(BaseModel):
+    text: Text
+
+
+class Step(BaseModel):
+    step_id: int
+    text: str
+    created_at: str
+
+
+class Decision(BaseModel):
+    decision: DecisionType
+    payout: Dollars
+    reason: Text
+    policy_section: Text
+
+
+class Payment(BaseModel):
+    amount: Dollars
+
+
+class SignOff(BaseModel):
+    handler_id: str

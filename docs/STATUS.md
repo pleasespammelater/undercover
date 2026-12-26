@@ -1,8 +1,8 @@
 # Status
 
-The claims pilot is being built from `docs/PLAN.md`. Phase 1 of 6 is done.
+The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 2 of 6 are done.
 
-- `backend/`: the business data in SQLite, and the operations that read the claims, policies, claim history, policy wording and the agent's instructions
+- `backend/`: the business data in SQLite, the operations that read the claims and the records behind them, and the rules for deciding, paying and signing off a claim
 - `agent/`: a hello-world skeleton
 - `dashboard/`: a page that shows whether the backend is up
 

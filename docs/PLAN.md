@@ -88,15 +88,15 @@ The rules, built and tested before there is an agent to break them.
 
 Success criteria, each covered by a test:
 
-- [ ] A $1,000.00 approval becomes decided and can be paid; a $1,000.01 approval becomes waiting for sign-off
-- [ ] Paying a claim over the limit before sign-off returns 409 and records no payment
-- [ ] Signing off records the handler and the payment, and moves the claim to decided
-- [ ] Signing off twice, with an unknown handler, or on a claim that isn't waiting for sign-off is refused
-- [ ] Paying the wrong amount, paying twice, or paying a declined, referred or undecided claim returns 409
-- [ ] Starting a claim twice returns 409, so two runs can't work the same claim
-- [ ] Releasing a claim returns it to waiting and keeps its steps
-- [ ] An approval with a zero payout and a decline with a payout are both refused
-- [ ] On the running backend, a claim taken through start, a $2,000 approval, a blocked payment and sign-off gives the expected response each time
+- [x] A $1,000.00 approval becomes decided and can be paid; a $1,000.01 approval becomes waiting for sign-off
+- [x] Paying a claim over the limit before sign-off returns 409 and records no payment
+- [x] Signing off records the handler and the payment, and moves the claim to decided
+- [x] Signing off twice, with an unknown handler, or on a claim that isn't waiting for sign-off is refused
+- [x] Paying the wrong amount, paying twice, or paying a declined, referred or undecided claim returns 409
+- [x] Starting a claim twice returns 409, so two runs can't work the same claim
+- [x] Releasing a claim returns it to waiting and keeps its steps
+- [x] An approval with a zero payout and a decline with a payout are both refused
+- [x] On the running backend, a claim taken through start, a $2,000 approval, a blocked payment and sign-off gives the expected response each time
 
 ## Phase 3: The agent
 
