@@ -13,6 +13,7 @@ import {
   approved,
   claim,
   claimReplies,
+  type Replies,
   signedOff,
   stubBackend,
 } from "./fixtures";
@@ -227,6 +228,39 @@ describe("sign-off", () => {
       expect(screen.queryByRole("region", { name: "Sign-off" })).toBeNull();
     },
   );
+});
+
+describe("records that don't change", () => {
+  it("load once while the claim and its steps keep updating", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const backend = stubBackend(claimReplies(approved));
+    open("#/claims/CLM-1001");
+    await screen.findByRole("option", { name: "Dana Whitfield" });
+    await screen.findByText(/30 hours late/);
+    await screen.findByText("Electronics plus");
+    backend.mockClear();
+    await act(() => vi.advanceTimersByTimeAsync(6000));
+    expect(new Set(backend.mock.calls.map(([path]) => path))).toEqual(
+      new Set(["/api/claims/CLM-1001", "/api/claims/CLM-1001/steps"]),
+    );
+  });
+
+  it("are tried again until the backend replies", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const replies: Replies = {};
+    const backend = stubBackend(replies);
+    open("#/instructions");
+    await screen.findByRole("alert");
+
+    replies["/api/instructions"] = { text: "You are the UnderCover Agent." };
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(screen.getByText("You are the UnderCover Agent.")).toBeDefined();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    backend.mockClear();
+    await act(() => vi.advanceTimersByTimeAsync(6000));
+    expect(backend).not.toHaveBeenCalled();
+  });
 });
 
 it("shows the agent's instructions, read only", async () => {

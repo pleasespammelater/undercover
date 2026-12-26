@@ -1,8 +1,8 @@
-import { useApi } from "./api";
+import { useApiOnce } from "./api";
 import { Notice } from "./parts";
 
 export function InstructionsPage() {
-  const { data, error } = useApi<{ text: string }>("/api/instructions");
+  const { data, error } = useApiOnce<{ text: string }>("/api/instructions");
   return (
     <main>
       <title>UnderCover - Agent Instructions</title>

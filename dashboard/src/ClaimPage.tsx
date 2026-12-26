@@ -1,4 +1,10 @@
-import { type Claim, type ClaimHistory, type Policy, useApi } from "./api";
+import {
+  type Claim,
+  type ClaimHistory,
+  type Policy,
+  useApi,
+  useApiOnce,
+} from "./api";
 import { DecisionPanel } from "./DecisionPanel";
 import { date, label } from "./format";
 import { Notice, StatusLabel } from "./parts";
@@ -32,8 +38,8 @@ function ClaimHeading({ claim }: Readonly<{ claim: Claim }>) {
 export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
   const path = `/api/claims/${claimId}`;
   const { data: claim, error, refresh } = useApi<Claim>(path);
-  const { data: policy } = useApi<Policy>(`${path}/policy`);
-  const { data: history } = useApi<ClaimHistory>(`${path}/history`);
+  const { data: policy } = useApiOnce<Policy>(`${path}/policy`);
+  const { data: history } = useApiOnce<ClaimHistory>(`${path}/history`);
 
   return (
     <main>

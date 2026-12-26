@@ -1,5 +1,5 @@
 import { useState, useTransition } from "react";
-import { type Claim, type Handler, request, useApi } from "./api";
+import { type Claim, type Handler, request, useApiOnce } from "./api";
 import { money } from "./format";
 import { Notice, Panel } from "./parts";
 
@@ -7,7 +7,7 @@ export function SignOffPanel({
   claim,
   onSignOff,
 }: Readonly<{ claim: Claim; onSignOff: () => Promise<void> }>) {
-  const { data: handlers } = useApi<Handler[]>("/api/handlers");
+  const { data: handlers } = useApiOnce<Handler[]>("/api/handlers");
   const [handlerId, setHandlerId] = useState("");
   const [error, setError] = useState<string>();
   const [sending, startSending] = useTransition();

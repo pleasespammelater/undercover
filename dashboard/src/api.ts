@@ -100,8 +100,7 @@ export async function request(
   return body;
 }
 
-/** Load from the API and check for changes every two seconds. */
-export function useApi<T>(path: string): Live<T> {
+function useLoad<T>(path: string, live: boolean): Live<T> {
   const [data, setData] = useState<T>();
   const [error, setError] = useState<string>();
 
@@ -116,11 +115,26 @@ export function useApi<T>(path: string): Live<T> {
 
   useEffect(() => {
     void refresh();
+  }, [refresh]);
+
+  const checking = live || data === undefined;
+  useEffect(() => {
+    if (!checking) return;
     const timer = setInterval(() => void refresh(), REFRESH_MS);
     return () => {
       clearInterval(timer);
     };
-  }, [refresh]);
+  }, [checking, refresh]);
 
   return { data, error, refresh };
+}
+
+/** Load from the API and check for changes every two seconds. */
+export function useApi<T>(path: string): Live<T> {
+  return useLoad(path, true);
+}
+
+/** Load from the API once, trying every two seconds until it succeeds. */
+export function useApiOnce<T>(path: string): Live<T> {
+  return useLoad(path, false);
 }
