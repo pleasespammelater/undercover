@@ -65,15 +65,15 @@ Load the business data into SQLite and serve it. This comes first because everyt
 
 Success criteria:
 
-- [ ] `uv run -m backend.seed` prints 25 claims loaded, and running it again gives the same result
-- [ ] `GET /api/claims` returns 25 claims in queue order, CLM-1001 first, all waiting
-- [ ] `GET /api/claims/CLM-1001` returns the story, 3 items and 4 documents; its policy is Premium with an $800 trip delay maximum; its history has 1 earlier claim
-- [ ] An unknown claim id returns 404
-- [ ] A test confirms the seed reads only its named files, none of them in `data/evals/` or `data/security/`
-- [ ] A test confirms the history has no email, phone, address or date of birth
-- [ ] A test confirms every operation has an `operation_id`, a one-line docstring and no optional inputs
-- [ ] `npm run check:ts` passes from both `C:\` and `c:\` paths
-- [ ] `npm run check` passes, and a deliberately broken test in any one part makes it fail
+- [x] `uv run -m backend.seed` prints 25 claims loaded, and running it again gives the same result
+- [x] `GET /api/claims` returns 25 claims in queue order, CLM-1001 first, all waiting
+- [x] `GET /api/claims/CLM-1001` returns the story, 3 items and 4 documents; its policy is Premium with an $800 trip delay maximum; its history has 1 earlier claim
+- [x] An unknown claim id returns 404
+- [x] A test confirms the seed reads only its named files, none of them in `data/evals/` or `data/security/`
+- [x] A test confirms the history has no email, phone, address or date of birth
+- [x] A test confirms every operation has an `operation_id`, a one-line docstring and no optional inputs
+- [x] `npm run check:ts` passes from both `C:\` and `c:\` paths
+- [x] `npm run check` passes, and a deliberately broken test in any one part makes it fail
 
 ## Phase 2: Decisions, payments and sign-off
 
