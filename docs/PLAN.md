@@ -108,14 +108,14 @@ Success criteria, each covered by a test:
 
 Success criteria:
 
-- [ ] With a stub model, a test takes a claim from waiting to decided and paid, with its steps recorded in order
-- [ ] With a stub model that tries to pay a $2,000 approval, the payment is refused, the run finishes and the claim is waiting for sign-off
-- [ ] A test confirms a run that fails, or ends without a decision, puts the claim back to waiting
-- [ ] A test confirms no tool accepts a claim id
-- [ ] A test confirms the agent's code reads no files from `data/` and takes its instructions from the API
-- [ ] A live `uv run -m agent CLM-1001` records a decision with a reason of two or three sentences and a policy section
-- [ ] Live runs of CLM-1003 and CLM-1013 are recorded, and I check their decisions and payouts by hand against the policy wording
-- [ ] Running a claim that is already decided prints a clear message and changes nothing
+- [x] With a stub model, a test takes a claim from waiting to decided and paid, with its steps recorded in order
+- [x] With a stub model that tries to pay a $2,000 approval, the payment is refused, the run finishes and the claim is waiting for sign-off
+- [x] A test confirms a run that fails, or ends without a decision, puts the claim back to waiting
+- [x] A test confirms no tool accepts a claim id
+- [x] A test confirms the agent's code reads no files from `data/` and takes its instructions from the API
+- [x] A live `uv run -m agent CLM-1001` records a decision with a reason of two or three sentences and a policy section
+- [x] Live runs of CLM-1003 and CLM-1013 are recorded, and I check their decisions and payouts by hand against the policy wording
+- [x] Running a claim that is already decided prints a clear message and changes nothing
 
 ## Phase 4: The dashboard's queue and claim pages
 
