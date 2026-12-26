@@ -137,9 +137,7 @@ describe("a claim", () => {
     act(() => {
       window.location.hash = "#/";
     });
-    expect(
-      await screen.findByRole("heading", { name: "Claims queue" }),
-    ).toBeDefined();
+    expect(await screen.findByRole("link", { name: "CLM-1001" })).toBeDefined();
   });
 });
 
