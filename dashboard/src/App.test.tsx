@@ -26,6 +26,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 function open(hash: string) {
@@ -228,6 +229,44 @@ describe("sign-off", () => {
       expect(screen.queryByRole("region", { name: "Sign-off" })).toBeNull();
     },
   );
+});
+
+describe("a hidden tab", () => {
+  function setHidden(hidden: boolean) {
+    vi.spyOn(document, "hidden", "get").mockReturnValue(hidden);
+    document.dispatchEvent(new Event("visibilitychange"));
+  }
+
+  it("stops checking, and catches up as soon as it's shown", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const replies = claimReplies(claim);
+    const backend = stubBackend(replies);
+    open("#/claims/CLM-1001");
+    await screen.findByText("Waiting");
+
+    setHidden(true);
+    backend.mockClear();
+    replies["/api/claims/CLM-1001"] = signedOff;
+    await act(() => vi.advanceTimersByTimeAsync(10_000));
+    expect(backend).not.toHaveBeenCalled();
+
+    await act(async () => {
+      setHidden(false);
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.getByText("Decided")).toBeDefined();
+
+    backend.mockClear();
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(backend).toHaveBeenCalled();
+  });
+
+  it("still loads when it's opened in the background", async () => {
+    setHidden(true);
+    stubBackend(claimReplies(claim));
+    open("#/claims/CLM-1001");
+    expect(await screen.findByText(claim.story)).toBeDefined();
+  });
 });
 
 describe("records that don't change", () => {

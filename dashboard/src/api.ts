@@ -120,16 +120,21 @@ function useLoad<T>(path: string, live: boolean): Live<T> {
   const checking = live || data === undefined;
   useEffect(() => {
     if (!checking) return;
-    const timer = setInterval(() => void refresh(), REFRESH_MS);
+    const check = () => {
+      if (!document.hidden) void refresh();
+    };
+    const timer = setInterval(check, REFRESH_MS);
+    document.addEventListener("visibilitychange", check);
     return () => {
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", check);
     };
   }, [checking, refresh]);
 
   return { data, error, refresh };
 }
 
-/** Load from the API and check for changes every two seconds. */
+/** Load from the API and check for changes every two seconds while the tab is visible. */
 export function useApi<T>(path: string): Live<T> {
   return useLoad(path, true);
 }
