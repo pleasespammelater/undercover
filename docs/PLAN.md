@@ -126,12 +126,12 @@ Success criteria:
 
 Success criteria:
 
-- [ ] Component tests cover both pages, including an undecided claim and a failed request
-- [ ] In the browser, the queue shows 25 claims and the counts add up to 25
-- [ ] In the browser, CLM-1001 shows its story, 3 items, 4 documents, policy, history and the agent's decision
-- [ ] Reloading a claim page stays on that claim, and the back button returns to the queue
-- [ ] Money shows as $1,250.00
-- [ ] Light mode, dark mode and a phone-width window are readable, with no console errors
+- [x] Component tests cover both pages, including an undecided claim and a failed request
+- [x] In the browser, the queue shows 25 claims and the counts add up to 25
+- [x] In the browser, CLM-1001 shows its story, 3 items, 4 documents, policy, history and the agent's decision
+- [x] Reloading a claim page stays on that claim, and the back button returns to the queue
+- [x] Money shows as $1,250.00
+- [x] Light mode, dark mode and a phone-width window are readable, with no console errors
 
 ## Phase 5: Live steps, sign-off and instructions
 
